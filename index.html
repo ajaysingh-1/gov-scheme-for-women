@@ -1,0 +1,239 @@
+
+<style>
+  h2.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+  .section-label{font-size:11px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--color-text-tertiary);margin:0 0 10px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-bottom:24px}
+  .card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:12px 14px;cursor:pointer;transition:border-color .15s}
+  .card:hover{border-color:var(--color-border-secondary)}
+  .badge{display:inline-block;font-size:11px;font-weight:500;padding:2px 8px;border-radius:4px;margin-bottom:8px}
+  .badge-blue{background:var(--color-background-info);color:var(--color-text-info)}
+  .badge-teal{background:#e1f5ee;color:#0f6e56}
+  @media(prefers-color-scheme:dark){.badge-teal{background:#04342c;color:#5dcaa5}}
+  .card-title{font-size:13px;font-weight:500;color:var(--color-text-primary);margin:0 0 4px;line-height:1.4}
+  .card-meta{font-size:12px;color:var(--color-text-secondary);margin:0 0 6px;line-height:1.4}
+  .tag{display:inline-block;font-size:11px;padding:2px 7px;border-radius:12px;margin-right:4px;margin-top:2px;font-weight:400}
+  .tag-loan{background:#e6f1fb;color:#185fa5}
+  .tag-subsidy{background:#eaf3de;color:#3b6d11}
+  .tag-housing{background:#faeeda;color:#854f0b}
+  .tag-training{background:#eeedfe;color:#534ab7}
+  .tag-digital{background:#fbeaf0;color:#993556}
+  @media(prefers-color-scheme:dark){
+    .tag-loan{background:#042c53;color:#85b7eb}
+    .tag-subsidy{background:#173404;color:#97c459}
+    .tag-housing{background:#412402;color:#ef9f27}
+    .tag-training{background:#26215c;color:#afa9ec}
+    .tag-digital{background:#4b1528;color:#ed93b1}
+    .badge-teal{background:#04342c;color:#5dcaa5}
+  }
+  .divider{height:0.5px;background:var(--color-border-tertiary);margin:4px 0 20px}
+  .legend{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:18px;font-size:12px;color:var(--color-text-secondary);align-items:center}
+  .legend-dot{width:10px;height:10px;border-radius:50%;display:inline-block;margin-right:5px;vertical-align:middle}
+  .tip{font-size:12px;color:var(--color-text-secondary);background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:10px 14px;border-left:3px solid var(--color-border-info)}
+  .modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;z-index:100;padding:16px}
+  .modal{background:var(--color-background-primary);border-radius:var(--border-radius-lg);border:0.5px solid var(--color-border-secondary);padding:20px 22px;max-width:400px;width:100%;max-height:80vh;overflow-y:auto}
+  .modal h3{font-size:15px;font-weight:500;margin:0 0 6px;color:var(--color-text-primary)}
+  .modal p{font-size:13px;color:var(--color-text-secondary);margin:4px 0;line-height:1.6}
+  .modal-close{float:right;cursor:pointer;font-size:18px;line-height:1;color:var(--color-text-tertiary);background:none;border:none;padding:0}
+  .modal-row{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+  .ask-btn{font-size:12px;padding:5px 10px;border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);background:transparent;color:var(--color-text-secondary);cursor:pointer}
+  .ask-btn:hover{background:var(--color-background-secondary)}
+</style>
+<h2 class="sr-only">Government subsidy and loan schemes for women in India and Rajasthan, organised by central and state government categories</h2>
+
+<div id="app" style="padding:4px 0">
+  <div class="legend">
+    <span><span class="legend-dot" style="background:#185fa5"></span>Central govt scheme</span>
+    <span><span class="legend-dot" style="background:#0f6e56"></span>Rajasthan state scheme</span>
+    <span style="margin-left:auto"><span class="tag tag-loan">loan</span><span class="tag tag-subsidy">subsidy</span><span class="tag tag-housing">housing</span><span class="tag tag-training">training</span></span>
+  </div>
+
+  <p class="section-label">Central government — entrepreneurship & business</p>
+  <div class="grid">
+    <div class="card" onclick="openModal(0)">
+      <span class="badge badge-blue">Central</span>
+      <p class="card-title">PM Mudra Yojana</p>
+      <p class="card-meta">Collateral-free loans up to ₹20 lakh for micro & small businesses</p>
+      <span class="tag tag-loan">loan</span>
+    </div>
+    <div class="card" onclick="openModal(1)">
+      <span class="badge badge-blue">Central</span>
+      <p class="card-title">Stand-Up India</p>
+      <p class="card-meta">₹10 lakh – ₹1 crore for women-led greenfield enterprises</p>
+      <span class="tag tag-loan">loan</span>
+    </div>
+    <div class="card" onclick="openModal(2)">
+      <span class="badge badge-blue">Central</span>
+      <p class="card-title">New Women Entrepreneur Scheme</p>
+      <p class="card-meta">Term loans up to ₹2 crore for 5 lakh first-time women entrepreneurs</p>
+      <span class="tag tag-loan">loan</span><span class="tag tag-training">training</span>
+    </div>
+    <div class="card" onclick="openModal(3)">
+      <span class="badge badge-blue">Central</span>
+      <p class="card-title">TREAD Scheme</p>
+      <p class="card-meta">30% subsidy on project cost, 70% via bank loan, no collateral needed</p>
+      <span class="tag tag-subsidy">subsidy</span>
+    </div>
+    <div class="card" onclick="openModal(4)">
+      <span class="badge badge-blue">Central</span>
+      <p class="card-title">Udyogini Scheme</p>
+      <p class="card-meta">Up to ₹1 lakh with interest subsidy for women aged 18–45, income &lt;₹50K</p>
+      <span class="tag tag-loan">loan</span><span class="tag tag-subsidy">subsidy</span>
+    </div>
+    <div class="card" onclick="openModal(5)">
+      <span class="badge badge-blue">Central</span>
+      <p class="card-title">Stree Shakti Yojana</p>
+      <p class="card-meta">SBI scheme: 0.5% interest concession for women who own 50%+ of a business</p>
+      <span class="tag tag-loan">loan</span>
+    </div>
+    <div class="card" onclick="openModal(6)">
+      <span class="badge badge-blue">Central</span>
+      <p class="card-title">Cent Kalyani Scheme</p>
+      <p class="card-meta">Up to ₹1 crore, no collateral, no guarantor — for agriculture, retail, MSME</p>
+      <span class="tag tag-loan">loan</span>
+    </div>
+    <div class="card" onclick="openModal(7)">
+      <span class="badge badge-blue">Central</span>
+      <p class="card-title">Annapurna Scheme</p>
+      <p class="card-meta">Up to ₹50,000 for women in food catering / food processing businesses</p>
+      <span class="tag tag-loan">loan</span>
+    </div>
+  </div>
+
+  <p class="section-label">Central government — artisans, vendors & housing</p>
+  <div class="grid">
+    <div class="card" onclick="openModal(8)">
+      <span class="badge badge-blue">Central</span>
+      <p class="card-title">PM Vishwakarma Scheme</p>
+      <p class="card-meta">Training, toolkits & low-interest loans for women artisans & craftspeople</p>
+      <span class="tag tag-loan">loan</span><span class="tag tag-training">training</span>
+    </div>
+    <div class="card" onclick="openModal(9)">
+      <span class="badge badge-blue">Central</span>
+      <p class="card-title">PM SVANidhi</p>
+      <p class="card-meta">Street vendors: ₹15K → ₹25K → ₹50K with 7% interest subsidy on repayment</p>
+      <span class="tag tag-loan">loan</span><span class="tag tag-subsidy">subsidy</span>
+    </div>
+    <div class="card" onclick="openModal(10)">
+      <span class="badge badge-blue">Central</span>
+      <p class="card-title">PM Awas Yojana (PMAY)</p>
+      <p class="card-meta">Priority for women applicants; interest subsidy on home loans via CLSS</p>
+      <span class="tag tag-housing">housing</span>
+    </div>
+    <div class="card" onclick="openModal(11)">
+      <span class="badge badge-blue">Central</span>
+      <p class="card-title">CGTMSE</p>
+      <p class="card-meta">Credit guarantee fund — remove collateral barrier on most bank loans</p>
+      <span class="tag tag-loan">loan</span>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+  <p class="section-label">Rajasthan state government schemes</p>
+  <div class="grid">
+    <div class="card" onclick="openModal(12)">
+      <span class="badge badge-teal">Rajasthan</span>
+      <p class="card-title">Indira Mahila Shakti Udyam Protsahan</p>
+      <p class="card-meta">Flagship scheme: loans up to ₹1 crore + up to 30% subsidy for women entrepreneurs</p>
+      <span class="tag tag-loan">loan</span><span class="tag tag-subsidy">subsidy</span>
+    </div>
+    <div class="card" onclick="openModal(13)">
+      <span class="badge badge-teal">Rajasthan</span>
+      <p class="card-title">MNSUPY</p>
+      <p class="card-meta">25% subsidy on sanctioned loan for women setting up micro enterprises</p>
+      <span class="tag tag-subsidy">subsidy</span>
+    </div>
+    <div class="card" onclick="openModal(14)">
+      <span class="badge badge-teal">Rajasthan</span>
+      <p class="card-title">iStart Rajasthan</p>
+      <p class="card-meta">State startup incubator: seed funding, workspace, mentoring for women founders</p>
+      <span class="tag tag-training">training</span>
+    </div>
+    <div class="card" onclick="openModal(15)">
+      <span class="badge badge-teal">Rajasthan</span>
+      <p class="card-title">Bhamashah Yojana</p>
+      <p class="card-meta">Direct bank-linked card for every eligible woman — gateway to all state benefits</p>
+      <span class="tag tag-digital">digital</span>
+    </div>
+    <div class="card" onclick="openModal(16)">
+      <span class="badge badge-teal">Rajasthan</span>
+      <p class="card-title">CM Work from Home Yojana</p>
+      <p class="card-meta">Work & income opportunities for women who cannot leave home</p>
+      <span class="tag tag-training">training</span>
+    </div>
+    <div class="card" onclick="openModal(17)">
+      <span class="badge badge-teal">Rajasthan</span>
+      <p class="card-title">RFC (Rajasthan Financial Corp.)</p>
+      <p class="card-meta">Long-term project loans for MSMEs; preferential rates for women entrepreneurs</p>
+      <span class="tag tag-loan">loan</span>
+    </div>
+    <div class="card" onclick="openModal(18)">
+      <span class="badge badge-teal">Rajasthan</span>
+      <p class="card-title">Vishwakarma Yojana RJ</p>
+      <p class="card-meta">Support for traditional trades: tailoring, pottery, carpentry — training & credit</p>
+      <span class="tag tag-training">training</span><span class="tag tag-loan">loan</span>
+    </div>
+    <div class="card" onclick="openModal(19)">
+      <span class="badge badge-teal">Rajasthan</span>
+      <p class="card-title">Ladli Protsahan Yojana</p>
+      <p class="card-meta">Financial incentives for girl students; builds long-term independence</p>
+      <span class="tag tag-subsidy">subsidy</span>
+    </div>
+  </div>
+
+  <div class="tip">
+    <strong style="font-weight:500">Quick start:</strong> Register free on the <strong style="font-weight:500">Udyam Portal</strong> first — it unlocks almost every MSME scheme. For Rajasthan state subsidies, visit your nearest <strong style="font-weight:500">District Industries Centre (DIC)</strong>. For central loans, ask any SBI or Bank of Baroda branch about "women entrepreneur schemes."
+  </div>
+</div>
+
+<div id="modal-bg" class="modal-bg" style="display:none" onclick="if(event.target===this)closeModal()">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()" aria-label="Close">×</button>
+    <div id="modal-content"></div>
+  </div>
+</div>
+
+<script>
+const schemes = [
+  {title:"PM Mudra Yojana (PMMY)",badge:"Central",who:"Women running micro & small businesses in any sector.",amount:"Up to ₹20 lakh — Shishu (up to ₹50K), Kishore (₹50K–5L), Tarun (5L–10L), Tarun Plus (up to ₹20L).",how:"Walk into any public sector bank, NBFC, or microfinance institution. No collateral required.",tip:"Best for first-time entrepreneurs starting small.",tags:["loan"]},
+  {title:"Stand-Up India",badge:"Central",who:"Women (at least one woman borrower per bank branch) launching a greenfield manufacturing, service, or trade business.",amount:"₹10 lakh – ₹1 crore.",how:"Apply at any scheduled commercial bank or via standupmitra.in.",tip:"Ideal for scaling beyond micro level.",tags:["loan"]},
+  {title:"New Women Entrepreneur Scheme (Budget 2025-26)",badge:"Central",who:"First-time women entrepreneurs, especially SC/ST women.",amount:"Term loans up to ₹2 crore. Covers 5 lakh beneficiaries over 5 years.",how:"Scheme still being rolled out — watch PIB announcements. Online capacity building included.",tip:"Brand new — check with your nearest bank branch in 2025.",tags:["loan","training"]},
+  {title:"TREAD Scheme (Ministry of MSME)",badge:"Central",who:"Women who cannot access bank credit easily due to lack of collateral or literacy barriers.",amount:"Govt provides 30% of project cost as grant; bank finances remaining 70% as loan.",how:"Apply through an NGO or women's cooperative that is registered with the MSME Ministry.",tip:"No collateral needed. Good for rural/artisan women.",tags:["subsidy"]},
+  {title:"Udyogini Scheme",badge:"Central",who:"Women aged 18–45 with family income below ₹50,000 per year. Income limit relaxed for widows and differently-abled women.",amount:"Up to ₹1 lakh with interest subsidy.",how:"Apply through cooperative banks, RRBs, or scheduled commercial banks.",tip:"One of the most accessible schemes for low-income women.",tags:["loan","subsidy"]},
+  {title:"Stree Shakti Yojana (SBI)",badge:"Central",who:"Women who own more than 50% stake in a business and have attended state EDP (Entrepreneurship Development Program).",amount:"Loans above ₹2 lakh get a 0.5% interest rate concession.",how:"Apply at any SBI branch. Must show EDP attendance certificate.",tip:"Combine with Mudra for maximum benefit.",tags:["loan"]},
+  {title:"Cent Kalyani Scheme",badge:"Central",who:"Women entrepreneurs in agriculture, retail trade, MSMEs, small businesses.",amount:"Up to ₹1 crore with no collateral and no guarantor needed.",how:"Apply at Central Bank of India branches.",tip:"One of the most generous collateral-free options available.",tags:["loan"]},
+  {title:"Annapurna Scheme",badge:"Central",who:"Women starting or running a food catering or food processing business.",amount:"Up to ₹50,000 for kitchen equipment and tools. Repaid over 36 months.",how:"Apply at SBI or local cooperative banks.",tip:"Best suited for tiffin services, catering, packaged food businesses.",tags:["loan"]},
+  {title:"PM Vishwakarma Scheme",badge:"Central",who:"Women artisans and traditional craftspeople — tailoring, pottery, weaving, etc.",amount:"Low-interest loans along with free training and toolkit support.",how:"Register on pmvishwakarma.gov.in. Verification via DIC.",tip:"Great for Jaipur's handicraft and textile artisans.",tags:["loan","training"]},
+  {title:"PM SVANidhi",badge:"Central",who:"Women street vendors with formal vending certificates.",amount:"₹15,000 first tranche → ₹25,000 → ₹50,000. 7% interest subsidy on timely repayment.",how:"Apply through urban local body (municipal office) or registered MFI.",tip:"UPI-linked RuPay credit card also provided.",tags:["loan","subsidy"]},
+  {title:"PM Awas Yojana (PMAY) — Housing",badge:"Central",who:"Women homebuyers (EWS/LIG), widows, single mothers. Women co-ownership preferred.",amount:"Interest subsidy on home loans via Credit Linked Subsidy Scheme (CLSS).",how:"Apply through any scheduled bank or housing finance company. Property can be in woman's name.",tip:"A portion of housing projects is reserved specifically for women applicants.",tags:["housing"]},
+  {title:"CGTMSE",badge:"Central",who:"Women entrepreneurs seeking business loans without collateral.",amount:"Guarantees loans up to ₹5 crore (covers default risk for the bank).",how:"Your bank applies on your behalf when you take a business loan. Ask them explicitly.",tip:"Works as a booster alongside almost every other loan scheme.",tags:["loan"]},
+  {title:"Indira Mahila Shakti Udyam Protsahan Yojana",badge:"Rajasthan",who:"Women entrepreneurs and Self Help Groups (SHGs) in Rajasthan.",amount:"Loans up to ₹1 crore with up to 30% subsidy (higher for special categories).",how:"Apply via iStart portal or nearest District Industries Centre (DIC). Keep Udyam registration ready.",tip:"Flagship Rajasthan scheme — the first scheme to check for local women entrepreneurs.",tags:["loan","subsidy"]},
+  {title:"MNSUPY (Mukhyamantri Nari Shakti Udyam Protsahan)",badge:"Rajasthan",who:"Women promoters setting up micro enterprises in Rajasthan, meeting residency and documentation requirements.",amount:"Up to 25% subsidy on the sanctioned loan amount.",how:"Routed through District Industries Centres. Apply with DPR, Udyam cert, and KYC docs.",tip:"Subsidy is released after loan approval — not automatic on disbursement.",tags:["subsidy"]},
+  {title:"iStart Rajasthan",badge:"Rajasthan",who:"Women-led startups, especially in tech, e-commerce, and innovation sectors.",amount:"Seed funding + free incubation space, mentoring, and networking support.",how:"Register at istart.rajasthan.gov.in. Apply for incubation cohorts.",tip:"Best option if your idea is scalable and tech-forward.",tags:["training"]},
+  {title:"Bhamashah Yojana",badge:"Rajasthan",who:"All eligible women in Rajasthan.",amount:"Not a loan — a bank-linked digital identity card (Bhamashah card).",how:"Enroll at any e-mitra kiosk or CSC center with Aadhaar.",tip:"First step before applying for any Rajasthan state scheme — unlocks direct benefit transfers.",tags:["digital"]},
+  {title:"CM Work from Home Job Work Yojana",badge:"Rajasthan",who:"Women who cannot leave their homes — housewives, physically challenged women, etc.",amount:"Work-based income, not a loan. Companies pay for work done remotely.",how:"Register on the state portal. Training and digital tools provided.",tip:"Good option for supplemental income while pursuing other schemes.",tags:["training"]},
+  {title:"RFC (Rajasthan Financial Corporation)",badge:"Rajasthan",who:"Women-led MSMEs and manufacturing units needing long-term project financing.",amount:"Long-term project loans with preferential interest rates for women entrepreneurs.",how:"Apply directly at RFC offices in Jaipur or via DIC referral.",tip:"Suited for capital-intensive businesses like manufacturing units.",tags:["loan"]},
+  {title:"Vishwakarma Yojana Rajasthan",badge:"Rajasthan",who:"Young women in traditional skill-based trades: tailoring, pottery, carpentry, blacksmithing.",amount:"Training, toolkit support, and credit linkage.",how:"Apply via state skill development portal or nearest DIC.",tip:"Different from the central PM Vishwakarma — Rajasthan's own version with added support.",tags:["training","loan"]},
+  {title:"Ladli Protsahan Yojana",badge:"Rajasthan",who:"Girl students in Rajasthan government schools.",amount:"Financial incentives disbursed directly to beneficiaries (e.g. ₹7.5 crore to 30,000 girls in March 2025).",how:"Automatically enrolled via school. Funds go to Bhamashah-linked account.",tip:"Education-focused but builds financial independence and banking habits early.",tags:["subsidy"]},
+];
+
+function openModal(i){
+  const s=schemes[i];
+  const tagHtml=s.tags.map(t=>`<span class="tag tag-${t}">${t}</span>`).join(' ');
+  const color=s.badge==='Central'?'badge-blue':'badge-teal';
+  document.getElementById('modal-content').innerHTML=`
+    <span class="badge ${color}" style="margin-bottom:10px">${s.badge}</span>
+    <h3>${s.title}</h3>
+    <p><strong style="font-weight:500;color:var(--color-text-primary)">Who:</strong> ${s.who}</p>
+    <p><strong style="font-weight:500;color:var(--color-text-primary)">Amount:</strong> ${s.amount}</p>
+    <p><strong style="font-weight:500;color:var(--color-text-primary)">How to apply:</strong> ${s.how}</p>
+    <p style="margin-top:8px;padding:8px 10px;background:var(--color-background-secondary);border-radius:6px;font-size:12px">💡 ${s.tip}</p>
+    <div style="margin-top:10px">${tagHtml}</div>
+    <div class="modal-row">
+      <button class="ask-btn" onclick="sendPrompt('Tell me more about eligibility for ${s.title}')">Eligibility details ↗</button>
+      <button class="ask-btn" onclick="sendPrompt('How do I apply for ${s.title} in Jaipur?')">How to apply in Jaipur ↗</button>
+    </div>
+  `;
+  document.getElementById('modal-bg').style.display='flex';
+}
+function closeModal(){document.getElementById('modal-bg').style.display='none';}
+</script>
